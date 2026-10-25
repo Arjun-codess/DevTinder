@@ -1,9 +1,43 @@
 const express = require("express")
-require("./config/database")
 const {connectDB} = require("./config/database")
+const User = require("./models/user")
 
 
 const app = express()
+
+
+app.post("/signup", async (req,res) => {
+    const user = new User({
+        firstName:"Arjun",
+        lastName:"Singh",
+        emailId:"asy@gmail.com",
+        password:"arjun@123"
+    });
+
+    try {
+        await user.save()
+        res.send("user addedd successfullyyy")
+    } catch (error) {
+        res.status(400).send("Error occured" + error.message)
+    }
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
