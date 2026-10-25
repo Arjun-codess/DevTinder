@@ -7,9 +7,6 @@ const app = express()
 app.use(express.json())
 
 app.post("/signup", async (req,res) => {
-    // console.log(req.body);
-    
-    
     const user = new User(req.body);
 
     try {
@@ -20,7 +17,39 @@ app.post("/signup", async (req,res) => {
     }
 })
 
+app.get("/user", async(req,res) => {
+    const userEmail = req.body.emailId;
 
+    try{
+        const user = await User.find({emailId:userEmail})
+        res.send(user)
+    }catch(err){
+        res.status(400).send("sommething went wrong")
+    }
+    
+})
+
+app.get("/feed", async(req,res) => {
+    try{
+        const user = await User.find({});
+        res.send(user)
+    }
+    catch(err) {
+        res.status(400).send("An error occured")
+    }
+})
+
+app.delete("/user", async(req,res) => {
+    const userId = req.body.userId
+
+    try{
+        const user = await User.findByIdAndDelete(userId)
+        res.send("deleted successfully");
+    }
+    catch(err) {
+        res.status(400).send("Ann error occur" + err.message)
+    }
+})
 
 
 
