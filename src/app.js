@@ -3,10 +3,14 @@ const {connectDB} = require("./config/database")
 const User = require("./models/user")
 const {validateSignUpData} = require("./utils/validation")
 const bcrypt = require("bcrypt")
+const cookieParser = require("cookie-parser")
+const jwt = require("jsonwebtoken")
+const {userAuth} = require("./middlewares/auth")
 
 
 const app = express()
 app.use(express.json())
+app.use(cookieParser())
 
 app.post("/signup", async (req,res) => {
     try{
@@ -30,7 +34,7 @@ app.post("/signup", async (req,res) => {
     }
 })
 
-app.post("/login", async(req,res) => {
+app.post("/login",userAuth, async(req,res) => {
     try{
         const {emailId,password} = req.body;
         const user = await User.findOne({emailId})
@@ -45,6 +49,10 @@ app.post("/login", async(req,res) => {
             throw new Error("Invalid password")
         }
         else{
+            const token  = await jwt.sign({_id: user._id}, "devTinder$261026")
+            console.log(token);
+            
+            res.cookie("token", token)
             res.send("login Successfully")
         }
     }
@@ -54,54 +62,17 @@ app.post("/login", async(req,res) => {
 
 })
 
-app.get("/user", async(req,res) => {
-    const userEmail = req.body.emailId;
+app.get("/profile", userAuth, async(req,res) => {
+    try {
+        
+        const user = req.user;
 
-    try{
-        const user = await User.find({emailId:userEmail})
         res.send(user)
-    }catch(err){
-        res.status(400).send("sommething went wrong")
+    } catch (err) {
+        res.status(400).send("ERROR" + err.message)
     }
     
 })
-
-app.get("/feed", async(req,res) => {
-    try{
-        const user = await User.find({});
-        res.send(user)
-    }
-    catch(err) {
-        res.status(400).send("An error occured")
-    }
-})
-
-app.delete("/user", async(req,res) => {
-    const userId = req.body.userId
-
-    try{
-        const user = await User.findByIdAndDelete(userId)
-        res.send("deleted successfully");
-    }
-    catch(err) {
-        res.status(400).send("Ann error occur" + err.message)
-    }
-})
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

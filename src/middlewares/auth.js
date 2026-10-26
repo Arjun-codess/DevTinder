@@ -1,18 +1,32 @@
-const adminAuth = (req,res,next) => {
-    console.log("Admin auth is gettihng checked");
-    const token  = "xyz";
+const jwt = require("jsonwebtoken")
+const User = require("../models/user")
 
-    const isAdminAuthorised = token  === "xyz"
+const userAuth = async (req,res,next) => {
+    try {
+        const {token} = req.cookies;
+        if(!token){
+            throw new Error("Token is not valid!!!!")
+        }
 
-    if(!isAdminAuthorised){
-        res.status(401).send("Unauthorised saccess")
-    }
-    else{
-        next();
-    }
+        const decoded = await jwt.verify(token, "devTinder$261026");
+        const {_id} = decoded
     
+        const user  = await User.findById(_id);
+        if(!user){
+            throw new Error("User not found")
+        }
+        req.user = user;
+        next();
+    } catch (err) {
+        res.status(400).send("ERROR" +err.message)
+        
+    }
+
+
+
+
 }
 
 module.exports = {
-    adminAuth
+    userAuth
 }
