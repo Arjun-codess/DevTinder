@@ -1,4 +1,5 @@
 const mongoose = require("mongoose")
+const validator = require("validator")
 
 
 const userSchema = mongoose.Schema({
@@ -16,11 +17,21 @@ const userSchema = mongoose.Schema({
         required:true,
         lowercase:true,
         unique:true,
-        trim:true
+        trim:true,
+        validate(value){
+            if(!validator.isEmail(value)){
+                throw new Error("Invalid Email address" +value)
+            }
+        }
     },
     password:{
         type:String,
-        required:true
+        required:true,
+        validate(value){
+            if(!validator.isStrongPassword(value)){
+                throw new Error("Create strong password" +value)
+            }
+        }
     },
     age:{
         type:Number,
@@ -42,9 +53,14 @@ const userSchema = mongoose.Schema({
         type:String,
         default:"Enter some content"
     },
-    skills:{
-        type:[String]
-    },
+    skills: {
+        type: [String],
+        validate(value) {
+            if (value.length > 5) {
+                throw new Error("Maximum 5 skills are allowed");
+            }
+        }
+    }
 },
 {
     timestamps:true
