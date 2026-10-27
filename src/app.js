@@ -34,7 +34,7 @@ app.post("/signup", async (req,res) => {
     }
 })
 
-app.post("/login",userAuth, async(req,res) => {
+app.post("/login", async(req,res) => {
     try{
         const {emailId,password} = req.body;
         const user = await User.findOne({emailId})
@@ -43,16 +43,17 @@ app.post("/login",userAuth, async(req,res) => {
             throw new Error("Emailid is not present")
         }
         
-        const isPasswordValid = await bcrypt.compare(password,user.password)
+        const isPasswordValid = await user.validatePassword(password)
         
         if(!isPasswordValid){
             throw new Error("Invalid password")
         }
         else{
-            const token  = await jwt.sign({_id: user._id}, "devTinder$261026")
-            console.log(token);
+            const token  = await user.getJWT();
             
-            res.cookie("token", token)
+            res.cookie("token", token,{
+                expires:new Date(Date.now() + 10 * 3600000)
+            })
             res.send("login Successfully")
         }
     }
@@ -74,7 +75,17 @@ app.get("/profile", userAuth, async(req,res) => {
     
 })
 
+app.post("/sendconnectionrequest", userAuth, async(req,res) => {
 
+    try {
+        const user = req.user;
+        
+        res.send(user.firstName +"Sent the connection request")
+    } catch (err) {
+        res.status(400).send("Do not send conection request")
+        
+    }
+})
 
 
 connectDB()
