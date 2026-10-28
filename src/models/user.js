@@ -36,6 +36,7 @@ const userSchema = mongoose.Schema({
     },
     age:{
         type:Number,
+        default:0,
         min:18
     },
     gender:{
@@ -47,11 +48,16 @@ const userSchema = mongoose.Schema({
         },
     },
     photoUrl:{
-        type:String
-    },
-    about:{
         type:String,
-        default:"Enter some content"
+        default:"htttp//htfwdf.jpg"
+    },
+    about: {
+    type: String,
+    validate(value) {
+        if (value.trim().split(/\s+/).length > 20) {
+            throw new Error("About should not contain more than 50 words");
+            }
+        }
     },
     skills: {
         type: [String],
