@@ -32,7 +32,10 @@ profileRouter.patch("/profile/edit", authRouter, async(req,res) => {
 
         await loggedInUser.save();
         
-        res.send(`${loggedInUser.firstName}, your Profile updated successfully`);
+        res.json({
+            message: `${loggedInUser.firstName}, your Profile updated successfully`,
+            data:loggedInUser,
+        });
     } catch (err) {
         res.status(400).send(err.message);
     }

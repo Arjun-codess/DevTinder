@@ -8,7 +8,10 @@
 ##profileRouter
 -GET /profile/view
 -PATCH /profile/edit
--PATCH /profile/password
+
+##passwordForgotReset
+-POST /password/forgot
+-POST /password/reset/:token
 
 
 ##connectionRequestRouter
