@@ -1,0 +1,1 @@
+devTinder is a platform designed exclusively for software engineers, designers, and tech creators to connect. Whether you are looking for a side-project collaborator, a startup co-founder, or a mentor to review your PRs, swipe through developer profiles matched by tech stack, interests, and project goals.
