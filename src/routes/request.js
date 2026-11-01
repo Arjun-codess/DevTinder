@@ -42,11 +42,11 @@ requestRouter.post("/request/send/:status/:toUserId", userAuth, async(req,res) =
             .send({message:"Connection request already exist"})
         }
 
+
         const toUser = await User.findById(toUserId);
         if(!toUser){
             return res.status(404).json({message:"User not found"})
         }
-        
 
 
         const connectionRequest = new ConnectionRequestModel({
@@ -68,7 +68,7 @@ requestRouter.post("/request/send/:status/:toUserId", userAuth, async(req,res) =
 })
 
 
-// status: acceptrd or rejected
+// status: accepted or rejected
 requestRouter.post("/request/review/:status/:requestId",userAuth, async(req,res) => {
     try {
         const loggedInUser = req.user;
@@ -102,5 +102,6 @@ requestRouter.post("/request/review/:status/:requestId",userAuth, async(req,res)
         res.status(400).send("ERROR" +err.message);
     }
 })
+
 
 module.exports = requestRouter;
