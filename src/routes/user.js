@@ -48,12 +48,14 @@ userRouter.get("/user/connections", userAuth, async(req,res) => {
         .populate("fromUserId", USER_SAFE_DATA)
         .populate("toUserId", USER_SAFE_DATA);
 
-        const data = connectionRequest.map((row) =>{
-            if (row.fromUserId._id.toString() === loggedInUser._id.toString()) {
-                return row.toUserId;
-            }
-            return row.fromUserId;
-        });
+        const data = connectionRequest
+                .filter(row => row.fromUserId && row.toUserId)
+                .map(row => {
+                if (row.fromUserId._id.toString() === loggedInUser._id.toString()) {
+            return row.toUserId;
+        }
+        return row.fromUserId;
+    })
 
         res.json({
             data
