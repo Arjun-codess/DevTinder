@@ -50,7 +50,7 @@ authRouter.post("/login", async(req,res) => {
             res.cookie("token", token,{
                 expires:new Date(Date.now() + 10 * 3600000)
             })
-            res.send("login Successfully")
+            res.send(user);
         }
     }
     catch(err){
