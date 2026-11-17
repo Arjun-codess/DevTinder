@@ -42,7 +42,7 @@ authRouter.post("/login", async(req,res) => {
         const isPasswordValid = await user.validatePassword(password)
         
         if(!isPasswordValid){
-            throw new Error("Invalid password")
+            throw new Error(" Invalid password")
         }
         else{
             const token  = await user.getJWT();
