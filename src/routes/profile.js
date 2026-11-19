@@ -1,6 +1,5 @@
 const express = require("express")
 const {userAuth} = require("../middlewares/auth");
-const authRouter = require("./auth");
 const { validateEditProfile } = require("../utils/validation");
 
 
@@ -19,7 +18,7 @@ profileRouter.get("/profile/view", userAuth, async(req,res) => {
     
 })
 
-profileRouter.patch("/profile/edit", authRouter, async(req,res) => {
+profileRouter.patch("/profile/edit", userAuth, async(req,res) => {
 
     try {
         if (!validateEditProfile(req)) {

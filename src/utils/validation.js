@@ -20,7 +20,6 @@ const validateEditProfile = (req) => {
     const allowedEditField = [
         "firstName",
         "lastName",
-        "emailId",
         "age",
         "about",
         "photoUrl",

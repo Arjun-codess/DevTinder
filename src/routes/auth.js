@@ -13,7 +13,7 @@ authRouter.post("/signup", async (req,res) => {
     try{
         validateSignUpData(req)
 
-        const {firstName,lastName,emailId,password,age,gender,photoUrl,about,skills} = req.body;
+        const {firstName,lastName,emailId,password} = req.body;
 
         const hashPass = await bcrypt.hash(password,10)
     
@@ -21,12 +21,7 @@ authRouter.post("/signup", async (req,res) => {
             firstName,
             lastName,
             emailId,
-            password:hashPass,
-            age,
-            gender,
-            photoUrl,
-            about,
-            skills
+            password:hashPass
         });
             await user.save()
             res.send("user addedd successfullyyy")
