@@ -53,7 +53,7 @@ const userSchema = mongoose.Schema({
     about: {
         type: String,
         validate(value) {
-        if (value.trim().split(/\s+/).length > 20) {
+        if (value.trim().split(/\s+/).length > 50) {
             throw new Error("About should not contain more than 50 words");
             }
         }
