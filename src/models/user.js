@@ -48,7 +48,7 @@ const userSchema = mongoose.Schema({
     },
     photoUrl:{
         type:String,
-        default:"htttp//htfwdf.jpg"
+        default:"https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-symbol-image-default-avatar-profile-icon-vector-social-media-user-symbol-209498286.jpg"
     },
     about: {
         type: String,
