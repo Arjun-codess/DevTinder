@@ -1,5 +1,6 @@
 const express = require("express")
 const {userAuth} = require("../middlewares/auth");
+const User = require("../models/user")
 const { validateEditProfile } = require("../utils/validation");
 
 
@@ -40,6 +41,28 @@ profileRouter.patch("/profile/edit", userAuth, async(req,res) => {
     }
 })
 
+profileRouter.get("/profile/view/:userId", userAuth, async (req, res) => {
+    try {
+        const { userId } = req.params;
 
+        const user = await User.findById(userId)
+            .select("-password -emailId");
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.json({
+            data: user
+        });
+
+    } catch (err) {
+        res.status(400).json({
+            message: err.message
+        });
+    }
+});
 
 module.exports = profileRouter;
