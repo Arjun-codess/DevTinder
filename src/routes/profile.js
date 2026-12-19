@@ -65,4 +65,38 @@ profileRouter.get("/profile/view/:userId", userAuth, async (req, res) => {
     }
 });
 
+profileRouter.post("/profile/search", userAuth, async (req, res) => {
+    try {
+        const { name } = req.body;
+
+        if (!name || !name.trim()) {
+            return res.status(200).json({
+                data: []
+            });
+        }
+
+        const searchName = name.trim();
+
+        const users = await User.find({
+            _id: { $ne: req.user._id },
+            $or: [
+                { firstName: { $regex: searchName, $options: "i" } },
+                { lastName: { $regex: searchName, $options: "i" } }
+            ]
+        })
+        .select("firstName lastName photoUrl role skills")
+        .limit(10);
+
+        res.status(200).json({
+            data: users
+        });
+
+    } catch (err) {
+        res.status(500).json({
+            message: err.message
+        });
+    }
+});
+
+
 module.exports = profileRouter;
